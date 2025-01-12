@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>AI零碎基础记录 | 当兵的纸兔子</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="description" content="只要是艺术，无论什么都感兴趣！！">
+  
+  
+  
+    <link rel="alternate" href="/atom.xml" title="当兵的纸兔子" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+    
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css">
+
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+  
+  
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">当兵的纸兔子</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">多才多艺而非不顾正业</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        
+          <a class="main-nav-link" href="/."><i class="fa fa-home"></i> Home</a>
+        
+          <a class="main-nav-link" href="/archives/"><i class="fa fa-archive"></i> Archive</a>
+        
+          <a class="main-nav-link" href="/about/"><i class="fa fa-user"></i> About</a>
+        
+      </nav>
+    </div>
+    <div id="search-form">
+      <div id="result-mask" class="hide"></div>
+      <label><input id="search-key" type="text" autocomplete="off" placeholder="search"></label>
+      <div id="result-wrap" class="hide">
+        <div id="search-result"></div>
+      </div>
+      <div class="hide">
+        <template id="search-tpl">
+          <div class="item">
+            <a href="/{path}" title="{title}">
+              <div class="title">{title}</div>
+              <div class="time">{date}</div>
+              <div class="tags">{tags}</div>
+            </a>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-AI零碎基础记录" class="h-entry article article-type-post"
+  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner">
+    
+      
+        <header class="article-header">
+          
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      AI零碎基础记录
+    </h1>
+  
+
+
+        </header>
+        
+          <div class="article-meta">
+            
+                <span class="article-date">
+  <i class="fa fa-date"></i>
+  <time class="dt-published" datetime="2024-04-27T13:27:29.000Z" itemprop="datePublished">2024年04月27日</time>
+</span>
+                  
+                    
+                      <span class="article-views">
+  <i class="fa fa-views"></i>
+  <i id="busuanzi_container_page_pv">
+      <i id="busuanzi_value_page_pv"></i>
+  </i>
+</span>
+
+                        
+                          
+<a href="/2024/04/27/AI%E9%9B%B6%E7%A2%8E%E5%9F%BA%E7%A1%80%E8%AE%B0%E5%BD%95/#comments" class="article-comment-link">
+  
+    
+    
+    
+    
+    
+  
+  <i class="fa fa-commt"></i>
+  Guestbook
+</a>
+
+
+          </div>
+          <div class="e-content article-entry" itemprop="articleBody">
+            
+                  <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>在读文献<a target="_blank" rel="noopener" href="https://huggingface.co/papers/2306.05284">Paper page - Simple and Controllable Music Generation (huggingface.co)</a>中由于我的基础不牢固，有很多看不懂的地方，故在这里记录一些零碎的文献中提到的相关算法。</p>
+<h2 id="Embedding"><a href="#Embedding" class="headerlink" title="Embedding"></a>Embedding</h2><p>因为神经网络中无法处理字符数据，因此我们选择用编码对字符数据进行处理<br>$$<br>[‘girl’,’我’,’boy’,’你’]\<br>\downarrow\<br>[0,1,2,3]<br>$$<br>将$girl\rightarrow$0，我$\rightarrow$1再将其表示为矩阵(one-hot编码矩阵)<br>$$<br>\begin{bmatrix}<br>1&amp;0&amp;0&amp;0\<br>0&amp;1&amp;0&amp;0\<br>0&amp;0&amp;1&amp;0\<br>0&amp;0&amp;0&amp;1<br>\end{bmatrix}<br>$$<br>One-hot编码虽然简单方便，但是存在的问题也很明显：</p>
+<ul>
+<li>存在大量为0的稀疏矩阵</li>
+<li>需要使用硬编码</li>
+<li>特征维度高，每个特征彼此独立</li>
+</ul>
+<p>因此为了解决One-hot编码的以上问题，便设计出了embedding编码。通过在于挖掘更多的语义特征得到编码</p>
+<p>如：将’我’,’你视为汉字为一组’,’girl’,’boy’分成英文的一组</p>
+<p>便可以表示为<br>$$<br>\begin{bmatrix}<br>0&amp;1\<br>1&amp;0\<br>0&amp;1\<br>1&amp;0\<br>\end{bmatrix}<br>$$<br>以上矩阵<strong>列</strong>代表的是：girl，我，boy，你；<strong>行</strong>代表的是中文，英文</p>
+<p>可以观察到，使用embedding后，记录字符数据的矩阵数据进行了减少，因此可以理解为<strong>embedding处理是实现了降维处理</strong></p>
+<p>Embedding的处理过程是无监督，无Label的</p>
+<p>下面是使用pyTorch实现Embedding以及测试</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"><span class="keyword">import</span> torch.nn.functional <span class="keyword">as</span> F</span><br><span class="line"> </span><br><span class="line">word_to_idx = &#123;<span class="string">&#x27;girl&#x27;</span>: <span class="number">0</span>, <span class="string">&#x27;boy&#x27;</span>: <span class="number">4</span>, <span class="string">&#x27;woman&#x27;</span>: <span class="number">2</span>, <span class="string">&#x27;man&#x27;</span>: <span class="number">3</span>&#125;  <span class="comment"># 每个单词用一个数字表示</span></span><br><span class="line">embeds = nn.Embedding(<span class="number">8</span>, <span class="number">2</span>) <span class="comment"># 单词的个数8，2位embedding的维度</span></span><br><span class="line"></span><br><span class="line">inputs = torch.LongTensor([[word_to_idx[key] <span class="keyword">for</span> key <span class="keyword">in</span> word_to_idx.keys()]])</span><br><span class="line">inputs = torch.autograd.Variable(inputs)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 获取Variable对应的embedding，并打印出来</span></span><br><span class="line">outputs = embeds(inputs)</span><br><span class="line"><span class="built_in">print</span>(outputs)</span><br><span class="line"><span class="built_in">print</span>(embeds.weight)</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">tensor([[[-<span class="number">1.2143</span>, -<span class="number">1.0802</span>],</span><br><span class="line">         [ <span class="number">0.0631</span>, -<span class="number">0.4838</span>],</span><br><span class="line">         [ <span class="number">0.3688</span>,  <span class="number">0.2666</span>],</span><br><span class="line">         [-<span class="number">0.4776</span>,  <span class="number">0.8311</span>]]], grad_fn=&lt;EmbeddingBackward0&gt;)</span><br><span class="line">Parameter containing:</span><br><span class="line">tensor([[-<span class="number">1.2143</span>, -<span class="number">1.0802</span>],</span><br><span class="line">        [-<span class="number">1.3472</span>, -<span class="number">0.8629</span>],</span><br><span class="line">        [ <span class="number">0.3688</span>,  <span class="number">0.2666</span>],</span><br><span class="line">        [-<span class="number">0.4776</span>,  <span class="number">0.8311</span>],</span><br><span class="line">        [ <span class="number">0.0631</span>, -<span class="number">0.4838</span>],</span><br><span class="line">        [-<span class="number">0.2818</span>,  <span class="number">0.0834</span>],</span><br><span class="line">        [ <span class="number">0.7627</span>,  <span class="number">0.0745</span>],</span><br><span class="line">        [-<span class="number">0.3699</span>, -<span class="number">0.5177</span>]], requires_grad=<span class="literal">True</span></span><br></pre></td></tr></table></figure>
+
+<p>可以观察到输出的output的值则是在embeds.weight输出的权重中对应的index所取到的值。</p>
+<p><strong>Embedding可以实现将离散的数据转换为连续向量</strong></p>
+<h2 id="VQ-VAE（Vector-Quantitised-Variation-AutoEncoder）"><a href="#VQ-VAE（Vector-Quantitised-Variation-AutoEncoder）" class="headerlink" title="VQ-VAE（Vector Quantitised-Variation AutoEncoder）"></a>VQ-VAE（Vector Quantitised-Variation AutoEncoder）</h2><p>是一个自编码器，编码出的向量是离散的；<strong>即最后得到的编码向量都是一个整数</strong></p>
+<p>自回归模型的固有问题有：</p>
+<ul>
+<li>慢</li>
+<li>割裂了类别之间的关系，带来了过大的损失</li>
+</ul>
+<p>因此VQ-VAE对此进行了解决：先对其进行降维处理（embedding），随后在对编码向量使用PixelCNN建模处理</p>
+<h3 id="具体思路"><a href="#具体思路" class="headerlink" title="具体思路"></a>具体思路</h3><p>在VQ-VAE中，将一张$n<em>n</em>3$的图片x传入encode中，并且存在一个维护层<br>$$<br>z&#x3D;encoder(x)\E&#x3D;[e_1,e_2…e_k]<br>$$</p>
+<p>在E中的每个e都是大小为d的向量，通过使用最近邻搜索，将z映射为这个k向量之一<br>$$<br>z\rightarrow e_k\k&#x3D;argmin|z-e_j|_{2j}<br>$$<br>最后进行decode重构（映射得到的编码表向量是整数）<br>$$<br>X\stackrel{encoder}{\rightarrow}Z\stackrel{最近邻}{\rightarrow}Z_q\stackrel{decoder}{\rightarrow}\widehat{x}<br>$$<br>实际编码时用多层卷积将x编码为$m*m$个大小为d的向量，保证泛化性。</p>
+<h3 id="设计梯度"><a href="#设计梯度" class="headerlink" title="设计梯度"></a>设计梯度</h3><p>使用Straight-Through思想，前向传播时可以用想要的变量；反向传播时，使用自行设计的梯度</p>
+<p><strong>设计目标函数</strong><br>$$<br>|x-decoder(z+sg[z_q-z]) |_2^2<br>$$<br>前向：$decoder(z_p)$  后向：$decoder(z)$</p>
+<p>文献中提到的RVQ是VQ-VAE的一个变体</p>
+<p>弥补了Encoder输入x后得到$Z_e$与Quantization得到的x之间的误差</p>
+<p>使用codeBook里面离散化的向量进行弥补。</p>
+
+                    
+                      <div id="toc-article">
+                        
+  <div class="widget-wrap" id="toc-wrap">
+    <h3 class="widget-title"><i class="fa fa-toc"></i> Contents</h3>
+    <div class="widget">
+      <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Embedding"><span class="toc-text">Embedding</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#VQ-VAE%EF%BC%88Vector-Quantitised-Variation-AutoEncoder%EF%BC%89"><span class="toc-text">VQ-VAE（Vector Quantitised-Variation AutoEncoder）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B7%E4%BD%93%E6%80%9D%E8%B7%AF"><span class="toc-text">具体思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%BE%E8%AE%A1%E6%A2%AF%E5%BA%A6"><span class="toc-text">设计梯度</span></a></li></ol>
+    </div>
+  </div>
+
+
+                      </div>
+                      
+                        
+                            
+          </div>
+          <footer class="article-footer">
+            
+                  <div class="article-tag-wrap">
+                    
+
+                      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li></ul>
+
+                        
+
+
+                  </div>
+                  
+                    
+                      
+<nav id="article-nav">
+  
+    <a href="/2024/04/21/AIGC/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">older</strong>
+      <div class="article-nav-title">
+        
+          AIGC
+        
+      </div>
+    </a>
+  
+  
+</nav>
+
+                        
+                          
+                            
+
+
+
+
+
+
+
+
+                              
+          </footer>
+  </div>
+</article></section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title"><i class="fa fa-posts"></i> Recent</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2024/04/27/AI%E9%9B%B6%E7%A2%8E%E5%9F%BA%E7%A1%80%E8%AE%B0%E5%BD%95/">AI零碎基础记录</a>
+          </li>
+        
+          <li>
+            <a href="/2024/04/21/AIGC/">AIGC</a>
+          </li>
+        
+          <li>
+            <a href="/2024/04/18/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/">傅里叶变换</a>
+          </li>
+        
+          <li>
+            <a href="/2024/04/11/Unity-RendererFeature-%E7%AC%94%E8%AE%B0/">Unity RendererFeature 笔记</a>
+          </li>
+        
+          <li>
+            <a href="/2024/03/31/UnityShader%E6%B8%B2%E6%9F%93%E5%A4%A9%E7%A9%BA%E4%BA%91%E4%BD%93/">UnityShader渲染天空云体</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title"><i class="fa fa-tag"></i> Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/AI/" style="font-size: 20px;">AI</a> <a href="/tags/Art/" style="font-size: 10px;">Art</a> <a href="/tags/Unity/" style="font-size: 16.67px;">Unity</a> <a href="/tags/Unity-Shader/" style="font-size: 13.33px;">Unity Shader</a> <a href="/tags/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E/" style="font-size: 10px;">虚拟现实</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" style="font-size: 10px;">计算机视觉</a>
+    </div>
+  </div>
+
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title"><i class="fa fa-archive"></i> Archive</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/">2022年</a><span class="archive-list-count">4</span></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title"><i class="fa fa-tag"></i> Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI/" rel="tag">AI</a><span class="tag-list-count">9</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Art/" rel="tag">Art</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Unity/" rel="tag">Unity</a><span class="tag-list-count">5</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Unity-Shader/" rel="tag">Unity Shader</a><span class="tag-list-count">4</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E/" rel="tag">虚拟现实</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" rel="tag">计算机视觉</a><span class="tag-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+
+  
+</aside>
+        
+      </div>
+      <a id="totop" href="#top"></a>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      <p>
+        <a href="/sitemap.xml">Site Map</a>
+        <span> | </span><a href="/atom.xml">Subscribe to this site</a>
+        <span> | </span><a href="/about/">Contact the blogger</a>
+      </p>
+      
+        <p>
+          <i class="fa fa-visitors"></i>
+          <i id="busuanzi_container_site_uv"><i id="busuanzi_value_site_uv"></i></i>
+          ，
+          <i class="fa fa-views"></i>
+          <i id="busuanzi_container_site_pv"><i id="busuanzi_value_site_pv"></i></i>
+        </p>
+      
+      <p>
+        <span>Copyright &copy; 2025 Rainbit.</span>
+        <span>Theme by <a href="https://github.com/chaooo/hexo-theme-BlueLake/" target="_blank">BlueLake.</a></span>
+        <span>Powered by <a href="https://hexo.io/" target="_blank">Hexo.</a></span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+    </div>
+  </div>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/search.json.js"></script>
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+
+  
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+
+
+
+
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        inlineMath: [['$','$'], ['\\(','\\)']],
+        processEscapes: true,
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+  </script>
+  <script src="//cdn.bootcss.com/mathjax/2.7.1/latest.js?config=TeX-AMS-MML_HTMLorMML" async type="text/javascript"></script>
+
+</body>
+</html>
