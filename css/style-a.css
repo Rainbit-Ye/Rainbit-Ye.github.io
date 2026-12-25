@@ -43,18 +43,22 @@ body{
   -moz-osx-font-smoothing:grayscale;
   min-height:100%;
 }
-/* Interactive pixel poodles (injected by script.js) */
+/* Interactive pixel poodles (js/puppies.js) */
 .pixel-puppy{
   position:fixed;z-index:60;cursor:grab;user-select:none;-webkit-user-select:none;
-  touch-action:none;line-height:0;opacity:.92;
+  touch-action:none;line-height:0;
   filter:drop-shadow(0 2px 2px rgba(30,29,26,.10));
   transition:left .9s linear, top .9s linear;
 }
 .pixel-puppy.dragging{cursor:grabbing;z-index:61;transition:none;}
 .pixel-puppy .flip{
   width:100%;height:100%;transform:scaleX(var(--dir,1));transform-origin:center;
+  background:url('/img/teddy-poses.png') 0 0 / 200% 200% no-repeat;
+  image-rendering:pixelated;
 }
-.pixel-puppy .flip svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;}
+.pixel-puppy[data-pose="lie"] .flip{background-position:100% 0;}
+.pixel-puppy[data-pose="walk1"] .flip{background-position:0 100%;}
+.pixel-puppy[data-pose="walk2"] .flip{background-position:100% 100%;}
 @media (prefers-reduced-motion:reduce){
   .pixel-puppy{transition:none;}
 }
