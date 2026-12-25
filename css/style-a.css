@@ -55,14 +55,8 @@ body{
   width:100%;height:100%;transform:scaleX(var(--dir,1));transform-origin:center;
 }
 .pixel-puppy .flip svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;}
-.pixel-puppy.walk .flip{animation:puppy-bob .3s ease-in-out infinite;}
-@keyframes puppy-bob{
-  0%,100%{transform:scaleX(var(--dir,1)) translateY(0);}
-  50%{transform:scaleX(var(--dir,1)) translateY(-4%);}
-}
 @media (prefers-reduced-motion:reduce){
   .pixel-puppy{transition:none;}
-  .pixel-puppy.walk .flip{animation:none;}
 }
 a{color:inherit;text-decoration:none;}
 img{max-width:100%;height:auto;}
