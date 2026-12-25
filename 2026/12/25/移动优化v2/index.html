@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>移动优化v2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+    <meta name="description" content="只要是艺术，无论什么都感兴趣！！">
+  
+  
+  
+    <link rel="alternate" href="/atom.xml" title="当兵的纸兔子" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+    
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css">
+
+  
+  
+<link rel="stylesheet" href="/css/style-a.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+  
+  
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">当兵的纸兔子</a>
+      </h1>
+      
+        <h2 id="subtitle-wrap">
+          <a href="/" id="subtitle">多才多艺而非不顾正业</a>
+        </h2>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        
+          <a class="main-nav-link" href="/."><i class="fa fa-home"></i> Home</a>
+        
+          <a class="main-nav-link" href="/archives/"><i class="fa fa-archive"></i> Archive</a>
+        
+          <a class="main-nav-link" href="/about/"><i class="fa fa-user"></i> About</a>
+        
+      </nav>
+    </div>
+    <div id="search-form">
+      <div id="result-mask" class="hide"></div>
+      <label><input id="search-key" type="text" autocomplete="off" placeholder="search"></label>
+      <div id="result-wrap" class="hide">
+        <div id="search-result"></div>
+      </div>
+      <div class="hide">
+        <template id="search-tpl">
+          <div class="item">
+            <a href="/{path}" title="{title}">
+              <div class="title">{title}</div>
+              <div class="time">{date}</div>
+              <div class="tags">{tags}</div>
+            </a>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-移动优化v2" class="h-entry article article-type-post"
+  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner">
+        <header class="article-header">
+    <h1 class="p-name article-title" itemprop="headline name">
+      移动优化v2
+    </h1>
+        </header>
+          <div class="article-meta">
+                <span class="article-date">
+  <time class="dt-published" datetime="2026-12-25T10:00:00.000Z" itemprop="datePublished">2026年12月25日</time>
+</span>
+          </div>
+          <div class="e-content article-entry" itemprop="articleBody">
+<ol>
+<li>增加了可视化的路径对比（只选取了最差情况下的原生方法和优化后方法的对比）</li>
+<li>在之前的优化基础上进行分析，主要针对丢包现象（波动产生的包延迟到达和丢包）进行优化，在下文中用紫色高光标记。</li>
+<li>对于Mesh追赶胶囊体的平滑效果没有进行改动，下面就不赘述和添加数据了。</li>
+</ol>
+<h3 id="针对性分析">针对性分析</h3>
+<h4 id="上行">上行</h4>
+<ul>
+<li>关闭服务器端强制移动外推机制（关闭<code>ForcePositionUpdate</code> 调用）</li>
+<li style="margin-left:2em;">经过测试分析发现在上行输入时，只加入输入缓存优化还是会出现拉扯现象。通过绘制轨迹分析后发现是服务器的权威计算进行了预测，并将预测数据发回主端，从而产生了拉扯。因此直接关闭预测（相当于服务器没有数据就在原地等待）</li>
+</ul>
+<h4 id="下行">下行</h4>
+<ul>
+<li>发送冗余包</li>
+<li style="margin-left:2em;">在30%丢包率的情况下因为没有数据而进入预测产生拉扯，通过 ACK/NAK 反馈动态估计网络丢包率，在高丢包环境下启用双发冗余机制来减少丢包。</li>
+<li>优化胶囊体外推预测算法</li>
+<li style="margin-left:2em;">模拟端在没有同步信息时也会进行预测，但是保留的当前速度过快会出现大幅度拉扯，加入了根据时间的插值来降低预测速度，尽可能减少大幅度的预测偏移。但也引入了一些视觉上的忽快忽慢的效果。</li>
+</ul>
+<h1 id="上行部分优化">上行部分优化</h1>
+<blockquote>
+<p>红线为主控玩家移动路径，绿色为服务器权威移动路径</p>
+</blockquote>
+<p><img src="/img/移动优化/01.gif" alt=""></p>
+<p>无延迟 默认方案</p>
+<p><img src="/img/移动优化/02.gif" alt=""></p>
+<p>100波动，30%丢包 默认方案</p>
+<p>在视频中能够看到在引入丢包和波动（100波动，30%丢包）后在主端会出现拉扯现象，并且随波动幅度的增加拉扯情况逐渐严重，主端操作手感大幅下降。</p>
+<h2 id="产生原因">产生原因：</h2>
+<ul>
+<li>网络波动和丢包导致部分主端移动输入指令未能及时到达服务器，使服务器无法连续执行基于真实输入的移动模拟。服务器触发 <code>ForcePositionUpdate</code>，根据已有的速度、加速度、摩擦力及移动模式进行外推模拟。在外推过程中，由于缺少最新的玩家输入，服务器无法感知玩家实际发生的操作，导致服务器移动轨迹逐渐偏离主端真实移动轨迹。</li>
+<li>当网络恢复后，由于部分历史输入缺失或集中到达，出现单次移动模拟时间跨度过大、同一帧内连续执行多次移动等情况，造成位置突变。随着服务器权威位置向客户端同步，主端触发位置校正与移动重演，模拟端进行位置修正与视觉平滑，最终表现为明显的闪现、拉扯及移动不连续现象。</li>
+</ul>
+<h2 id="解决方案">解决方案</h2>
+<ul>
+<li>关闭服务器端强制移动外推机制（关闭<code>ForcePositionUpdate</code> 调用）</li>
+<li>进行上行输入预测在服务器中进行缓存一定时间的输入。通过引入一定的缓冲延迟，为未及时到达的移动输入提供额外的等待时间，使服务器尽可能按照正确的时间顺序执行移动指令。</li>
+</ul>
+<h3 id="效果展示">效果展示</h3>
+<blockquote>
+<p><strong>红线</strong>为主控玩家移动路径，<strong>绿色</strong>为服务器权威移动路径</p>
+</blockquote>
+<ul>
+<li>选取在无延迟，100ms波动+30%丢包，周期性300ms波动和周期性500ms波动四种条件下最差的表现效果作为视频演示</li>
+</ul>
+<h4 id="周期性500ms波动">周期性500ms波动</h4>
+<p><img src="/img/移动优化/03.gif" alt=""></p>
+<p>关闭外推，开启上行预测（优化）</p>
+<p>依旧在延迟突变时发生闪现，但距离相比无上行预测会短很多，也不会出现外推拉扯到很远的地方</p>
+<p><img src="/img/移动优化/04.gif" alt=""></p>
+<p>关闭上行预测开启外推（默认）</p>
+<p>在500ms周期波动下主端几乎无法按照输入移动，大多时候都在进行外推预测</p>
+<p><img src="/img/移动优化/05.gif" alt=""></p>
+<p>开启外推，仅加入上行预测</p>
+<p>能够观察到在最后的时候出现了外推，导致主端强制被拉扯到新位置，产生较大偏移</p>
+<p><img src="/img/移动优化/06.gif" alt=""></p>
+<p>无上行预测，仅关闭外推</p>
+<p>会出现长距离瞬移，整体输入路径是正确的</p>
+<p><img src="/img/移动优化/07.png" alt=""></p>
+<p><img src="/img/移动优化/08.png" alt=""></p>
+<blockquote>
+<p>个人时间原因..数据采集使用15s的输入时长，可能会引起误差；仅限参考</p>
+</blockquote>
+<h3 id="分析">分析</h3>
+<p>从视频上分析，对于仍然存在的一小部分拉扯，推断是因为在发生大幅度波动时，输入指令丢失，禁用外推后服务器权威位置应在上一个输入包的位置等待，直到新的输入包到来后会根据当前输入信息包的加速度方向进行移动和验证，从而出现一小段闪现。</p>
+<p>后续继续改进我认为尝试将上一个输入包的速度和新输入包的速度进行平滑处理，尽可能模拟真实的移动距离。</p>
+<h1 id="服务器下行优化">服务器（下行）优化</h1>
+<blockquote>
+<p>绿色线为服务器轨迹，蓝色是mesh实际位移，黄色是胶囊体同步下来的位置</p>
+</blockquote>
+<p><img src="/img/移动优化/09.gif" alt=""></p>
+<p>无延迟 默认方案</p>
+<p><img src="/img/移动优化/10.gif" alt=""></p>
+<p>100波动，30%丢包 默认方案</p>
+<p>在视频中能够看到在引入丢包和波动（100波动，30%丢包）后在模拟端会出现闪现等大幅度偏移服务器本身的轨迹，并且随波动幅度和丢包情况逐渐严重，视觉上观感大幅下降</p>
+<h2 id="产生原因">产生原因：</h2>
+<ul>
+<li>网络波动和丢包导致模拟端无法及时收到服务器处理后的权威数据，在模拟端只能先进行预测，但因为没有拿到对应的权威数据，只能根据上一个包的状态来进行估计预测。出现外推的视觉效果。</li>
+<li>当新的服务器权威数据到达后，模拟端对胶囊体进行位置修正，并通过网络平滑机制使 Mesh 逐渐追赶胶囊体。预测位置与服务器权威位置之间的偏差过大，原有的网络平滑机制难以有效消除位置突变带来的视觉影响，最终表现为明显的闪现、拉扯及移动不连续现象。</li>
+</ul>
+<h2 id="解决方案">解决方案</h2>
+<ul>
+<li>发送冗余包</li>
+<li style="margin-left:2em;">通过仿照UE内部EMA算法，估算当前丢包频率（波动延迟丢包 + 网络丢包）当频率\>0.1时开始双发包，降低丢包概率。</li>
+<li>快照缓存</li>
+<li>优化Mesh追赶胶囊体算法</li>
+<li>优化胶囊体外推预测算法</li>
+<li style="margin-left:2em;">当模拟端收不到服务器数据时，在 <code>MoveSmooth</code> 中引入基于累计外推时间的速度衰减机制，<strong>在保留原有移动模拟逻辑的基础上，对外推输入速度（胶囊体速度）进行基于时间的非线性缩放(</strong>InterpEaseInOut算法)，使其逐渐降低至原始速度的20%。</li>
+</ul>
+$$
+\alpha_n=
+  \begin{cases}
+  1-1.6T_n^2,&0\leq T_n<0.5\\[5pt]
+  0.2+1.6(1-T_n)^2,&0.5\leq T_n\leq1
+  \end{cases}
+$$
+$$
+\mathbf{V}_{n}^{\mathrm{extra}}
+=\alpha_n\mathbf{V}_{n}^{\mathrm{in}}
+$$
+<p>$T_n$:衰减时间进度</p>
+<p>$\alpha_n$:外推速度衰减系数</p>
+<p>$\mathbf{V}_{n}^{\mathrm{in}}$:原始外推输入速度</p>
+<p>$\mathbf{V}_{n}^{\mathrm{extra}}$:优化后的外推速度</p>
+<h3 id="效果展示">效果展示</h3>
+<blockquote>
+<p><strong>绿色</strong>线为服务器轨迹，<strong>蓝色</strong>是mesh实际位移，<strong>黄色</strong>是胶囊体同步下来的位置</p>
+</blockquote>
+<ul>
+<li>选取在无延迟，100ms波动+30%丢包，周期性300ms波动和周期性500ms波动四种条件下最差的表现效果作为视频演示</li>
+</ul>
+<h4 id="100ms波动30丢包率">100ms波动 + 30%丢包率</h4>
+<p><img src="/img/移动优化/11.gif" alt=""></p>
+<p>快照缓存，优化外推，冗余包发送均开启（优化）</p>
+<p>模拟端在极端弱网情况下运动轨迹已尽可能贴合服务器中原本预测轨迹，但视觉上会出现短暂停顿</p>
+<p><img src="/img/移动优化/12.gif" alt=""></p>
+<p>仅开启快照缓存</p>
+<p>能够抵抗波动产生的偏移，但出现丢包时，因为模拟端没有收到对应的移动数据，开启预测导致偏离服务器轨迹（网络良好后会快速追上，减少额外延迟）</p>
+<p><img src="/img/移动优化/13.gif" alt=""></p>
+<p>仅开启发送冗余包</p>
+<p>相比默认方案，双发冗余会相对减少丢包的概率，但还是不可避免会出现丢包导致拉扯闪现</p>
+<p><img src="/img/移动优化/14.gif" alt=""></p>
+<p>仅开启外推优化</p>
+<p>当模拟端没有收到新的同步信息时，优化过的胶囊体外推算法将原始速度逐渐衰减至原本的20%减少快速的大量偏移造成的拉扯，但因此引入了视觉上的忽快忽慢变化</p>
+<p><img src="/img/移动优化/15.png" alt=""></p>
+<p><img src="/img/移动优化/16.png" alt=""></p>
+<blockquote>
+<p>个人时间原因..数据采集使用15s的输入时长，可能会引起误差；仅限参考</p>
+</blockquote>
+<h3 id="分析">分析</h3>
+<p>从视频上分析，通过增加一定的同步延迟（快照缓存）和网络传输开销（冗余发包），提高了模拟端权威数据获取的连续性，缓解了网络波动和丢包导致的错误外推及大幅度位置修正问题。</p>
+<p>但在连续丢包的情况下，为进一步减少错误外推产生的位置偏差，通过衰减外推速度减少闪现和拉扯现象，也引入了局部速度不均匀和短暂停顿的问题。</p>
+<p>后续需要进一步优化外推速度衰减和恢复，尽可能保证视觉效果的连贯性。</p>
+          </div>
+          <footer class="article-footer">
+                  <div class="article-tag-wrap">
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E5%90%8C%E6%AD%A5/" rel="tag">网络同步</a></li></ul>
+                  </div>
+          </footer>
+  </div>
+</article></section>
+
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title"><i class="fa fa-posts"></i> Recent</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2024/04/27/AI%E9%9B%B6%E7%A2%8E%E5%9F%BA%E7%A1%80%E8%AE%B0%E5%BD%95/">AI零碎基础记录</a>
+          </li>
+        
+          <li>
+            <a href="/2024/04/21/AIGC/">AIGC</a>
+          </li>
+        
+          <li>
+            <a href="/2024/04/18/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/">傅里叶变换</a>
+          </li>
+        
+          <li>
+            <a href="/2024/04/11/Unity-RendererFeature-%E7%AC%94%E8%AE%B0/">Unity RendererFeature 笔记</a>
+          </li>
+        
+          <li>
+            <a href="/2024/03/31/UnityShader%E6%B8%B2%E6%9F%93%E5%A4%A9%E7%A9%BA%E4%BA%91%E4%BD%93/">UnityShader渲染天空云体</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title"><i class="fa fa-tag"></i> Tag Cloud</h3>
+    <div class="widget tagcloud">
+      <a href="/tags/AI/" style="font-size: 20px;">AI</a> <a href="/tags/Art/" style="font-size: 10px;">Art</a> <a href="/tags/Unity/" style="font-size: 16.67px;">Unity</a> <a href="/tags/Unity-Shader/" style="font-size: 13.33px;">Unity Shader</a> <a href="/tags/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E/" style="font-size: 10px;">虚拟现实</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" style="font-size: 10px;">计算机视觉</a>
+    </div>
+  </div>
+
+  
+    
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title"><i class="fa fa-archive"></i> Archive</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/">2022年</a><span class="archive-list-count">4</span></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title"><i class="fa fa-tag"></i> Tags</h3>
+    <div class="widget">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI/" rel="tag">AI</a><span class="tag-list-count">9</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Art/" rel="tag">Art</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Unity/" rel="tag">Unity</a><span class="tag-list-count">5</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Unity-Shader/" rel="tag">Unity Shader</a><span class="tag-list-count">4</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E/" rel="tag">虚拟现实</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" rel="tag">计算机视觉</a><span class="tag-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+
+  
+</aside>
+        
+      </div>
+      <a id="totop" href="#top"></a>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      <p>
+        <a href="/sitemap.xml">Site Map</a>
+        <span> | </span><a href="/atom.xml">Subscribe to this site</a>
+        <span> | </span><a href="/about/">Contact the blogger</a>
+      </p>
+      
+        <p>
+          <i class="fa fa-visitors"></i>
+          <i id="busuanzi_container_site_uv"><i id="busuanzi_value_site_uv"></i></i>
+          ，
+          <i class="fa fa-views"></i>
+          <i id="busuanzi_container_site_pv"><i id="busuanzi_value_site_pv"></i></i>
+        </p>
+      
+      <p>
+        <span>Copyright &copy; 2025 Rainbit.</span>
+        <span>Theme by <a href="https://github.com/chaooo/hexo-theme-BlueLake/" target="_blank">BlueLake.</a></span>
+        <span>Powered by <a href="https://hexo.io/" target="_blank">Hexo.</a></span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+    </div>
+  </div>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/search.json.js"></script>
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+
+  
+<script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+
+
+
+
+
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        inlineMath: [['$','$'], ['\\(','\\)']],
+        processEscapes: true,
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+  </script>
+  <script src="//cdn.bootcss.com/mathjax/2.7.1/latest.js?config=TeX-AMS-MML_HTMLorMML" async type="text/javascript"></script>
+
+</body>
+</html>

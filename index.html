@@ -22,7 +22,7 @@
 
   
   
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style-a.css">
 
   
     
@@ -34,7 +34,7 @@
   
 <meta name="generator" content="Hexo 6.3.0"></head>
 
-<body>
+<body class="home">
   <div id="container">
     <div id="wrap">
       <header id="header">
@@ -83,684 +83,126 @@
 
       <div class="outer">
         <section id="main">
-  <article id="post-AI零碎基础记录" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/04/27/AI%E9%9B%B6%E7%A2%8E%E5%9F%BA%E7%A1%80%E8%AE%B0%E5%BD%95/">AI零碎基础记录</a>
-    </h1>
-  
+  <section class="featured">
+    <img class="cover" src="/css/images/banner.jpg" alt="">
+    <div class="meta"><span>2026 · 12 · 25</span><span class="dot"></span><span>网络同步</span><span class="dot"></span><span>精选</span></div>
+    <h2><a href="/2026/12/25/%E7%A7%BB%E5%8A%A8%E4%BC%98%E5%8C%96v2/">移动优化v2</a></h2>
+    <p>针对网络波动与丢包场景下的移动拉扯问题，从上行（关闭服务器外推、输入缓存预测）与下行（冗余包、快照缓存、外推速度衰减）两方面优化，并附可视化路径对比。</p>
+    <a class="readmore" href="/2026/12/25/%E7%A7%BB%E5%8A%A8%E4%BC%98%E5%8C%96v2/">阅读全文 →</a>
+  </section>
+
+  <section class="list">
+
+    <article class="post">
+      <div class="date"><b>27</b>2024 / 04</div>
+      <div>
+        <h3><a href="/2024/04/27/AI%E9%9B%B6%E7%A2%8E%E5%9F%BA%E7%A1%80%E8%AE%B0%E5%BD%95/">AI零碎基础记录</a></h3>
+        <p>在读文献Paper page - Simple and Controllable Music Generation (huggingface.co)中由于我的基础不牢固，有很多看不懂的地方，故在这里记录一些零碎的文献中提到的相关算法。</p>
+        <div class="tags"><span>AI</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>21</b>2024 / 04</div>
+      <div>
+        <h3><a href="/2024/04/21/AIGC/">AIGC</a></h3>
+        <p>学习了一下AIGC生成视频，大概草草的做了一个，人物的面部表情还有动作有太多的需要细化调节，因此就是记录一下；后续或者会进行更新，制作一些看起来不那么“一眼AI”的视频</p>
+        <div class="tags"><span>AI</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>18</b>2024 / 04</div>
+      <div>
+        <h3><a href="/2024/04/18/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/">傅里叶变换</a></h3>
+        <p>傅里叶变换是高数上一个难点，同时也是计算机视觉等相关领域一个很常用的算法。</p>
+        <div class="tags"><span>AI</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>11</b>2024 / 04</div>
+      <div>
+        <h3><a href="/2024/04/11/Unity-RendererFeature-%E7%AC%94%E8%AE%B0/">Unity RendererFeature 笔记</a></h3>
+        <p>最近项目需要用到RendererFeature，想起来找个时间总结一下。</p>
+        <div class="tags"><span>Unity</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>31</b>2024 / 03</div>
+      <div>
+        <h3><a href="/2024/03/31/UnityShader%E6%B8%B2%E6%9F%93%E5%A4%A9%E7%A9%BA%E4%BA%91%E4%BD%93/">UnityShader渲染天空云体</a></h3>
+        <p>在做毕设的后期处理渲染部分，使用的是Unity的URP渲染管线，我觉得Unity URP自带的天空盒没有云 稍微有点丑。上网查资料和学习试着做了一个云的Shader渲染。</p>
+        <div class="tags"><span>Unity Shader</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>19</b>2024 / 03</div>
+      <div>
+        <h3><a href="/2024/03/19/MUSIC-TRANSFORMER-%E8%A7%A3%E8%AF%BB/">MUSIC TRANSFORMER 解读</a></h3>
+        <p>通过对Transformer的学习和了解之后，进一步对Transformer对音乐生成的方法进行学习了解，本文算是对文章MUSIC TRANSFORMER:GENERATING MUSIC WITH LONG-TERM STRUCTURE的…</p>
+        <div class="tags"><span>AI</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>10</b>2024 / 03</div>
+      <div>
+        <h3><a href="/2024/03/10/Transformer%E5%88%9D%E6%AD%A5%E4%BA%86%E8%A7%A3/">Transformer初步了解</a></h3>
+        <p>在b站上看了Transformer从零详细解读和超强动画，一步一步深入浅出解释Transformer原理！总之是能够基本大致上了解Transformer的流程和原理，但应用尚未涉及。在此先对原理进行记录。</p>
+        <div class="tags"><span>AI</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>02</b>2024 / 03</div>
+      <div>
+        <h3><a href="/2024/03/02/Sobel%E5%AF%B9%E5%9B%BE%E7%89%87%E7%9A%84%E8%BE%B9%E7%BC%98%E6%A3%80%E6%B5%8B/">Sobel对图片的边缘检测</a></h3>
+        <p>毕设涉及到了对图片的复杂度进行分类判断，和朋友一块讨论了一下</p>
+        <div class="tags"><span>计算机视觉</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>28</b>2024 / 02</div>
+      <div>
+        <h3><a href="/2024/02/28/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C-%E7%8C%AB%E7%8B%97%E8%AF%86%E5%88%AB/">卷积神经网络-猫狗识别</a></h3>
+        <p>对卷积神经网络经典案例猫狗识别进行一个复刻和学习总结</p>
+        <div class="tags"><span>AI</span></div>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="date"><b>04</b>2024 / 02</div>
+      <div>
+        <h3><a href="/2024/02/04/MusicLM-Generating-Music-From-Text-%E6%96%87%E7%AB%A0%E6%95%B4%E7%90%86/">MusicLM: Generating Music From Text 文章整理</a></h3>
+        <p>对文献 MusicLM: Generating Music From Text 的一些整理</p>
+        <div class="tags"><span>AI</span></div>
+      </div>
+    </article>
+
+  </section>
 
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-04-27T13:27:29.000Z" itemprop="datePublished">2024年04月27日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/04/27/AI%E9%9B%B6%E7%A2%8E%E5%9F%BA%E7%A1%80%E8%AE%B0%E5%BD%95/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-                  <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>在读文献<a target="_blank" rel="noopener" href="https://huggingface.co/papers/2306.05284">Paper page - Simple and Controllable Music Generation (huggingface.co)</a>中由于我的基础不牢固，有很多看不懂的地方，故在这里记录一些零碎的文献中提到的相关算法。</p>
-<h2 id="Embedding"><a href="#Embedding" class="headerlink" title="Embedding"></a>Embedding</h2><p>因为神经网络中无法处理字符数据，因此我们选择用编码对字符数据进行处理<br>$$<br>[‘girl’,’我’,’boy’,’你’]\<br>\downarrow\<br>[0,1,2,3]<br>$$<br>将$girl\rightarrow$0，我$\rightarrow$1再将其表示为矩阵(one-hot编码矩阵)<br>$$<br>\begin{bmatrix}<br>1&amp;0&amp;0&amp;0\<br>0&amp;1&amp;0&amp;0\<br>0&amp;0&amp;1&amp;0\<br>0&amp;0&amp;0&amp;1<br>\end{bmatrix}<br>$$<br>One-hot编码虽然简单方便，但是存在的问题也很明显：</p>
-<ul>
-<li>存在大量为0的稀疏矩阵</li>
-<li>需要使用硬编码</li>
-<li>特征维度高，每个特征彼此独立</li>
-</ul>
-<p>因此为了解决One-hot编码的以上问题，便设计出了embedding编码。通过在于挖掘更多的语义特征得到编码</p>
-<p>如：将’我’,’你视为汉字为一组’,’girl’,’boy’分成英文的一组</p>
-<p>便可以表示为<br>$$<br>\begin{bmatrix}<br>0&amp;1\<br>1&amp;0\<br>0&amp;1\<br>1&amp;0\<br>\end{bmatrix}<br>$$<br>以上矩阵<strong>列</strong>代表的是：girl，我，boy，你；<strong>行</strong>代表的是中文，英文</p>
-<p>可以观察到，使用embedding后，记录字符数据的矩阵数据进行了减少，因此可以理解为<strong>embedding处理是实现了降维处理</strong></p>
-<p>Embedding的处理过程是无监督，无Label的</p>
-<p>下面是使用pyTorch实现Embedding以及测试</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"><span class="keyword">import</span> torch.nn.functional <span class="keyword">as</span> F</span><br><span class="line"> </span><br><span class="line">word_to_idx = &#123;<span class="string">&#x27;girl&#x27;</span>: <span class="number">0</span>, <span class="string">&#x27;boy&#x27;</span>: <span class="number">4</span>, <span class="string">&#x27;woman&#x27;</span>: <span class="number">2</span>, <span class="string">&#x27;man&#x27;</span>: <span class="number">3</span>&#125;  <span class="comment"># 每个单词用一个数字表示</span></span><br><span class="line">embeds = nn.Embedding(<span class="number">8</span>, <span class="number">2</span>) <span class="comment"># 单词的个数8，2位embedding的维度</span></span><br><span class="line"></span><br><span class="line">inputs = torch.LongTensor([[word_to_idx[key] <span class="keyword">for</span> key <span class="keyword">in</span> word_to_idx.keys()]])</span><br><span class="line">inputs = torch.autograd.Variable(inputs)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 获取Variable对应的embedding，并打印出来</span></span><br><span class="line">outputs = embeds(inputs)</span><br><span class="line"><span class="built_in">print</span>(outputs)</span><br><span class="line"><span class="built_in">print</span>(embeds.weight)</span><br></pre></td></tr></table></figure>
-
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">tensor([[[-<span class="number">1.2143</span>, -<span class="number">1.0802</span>],</span><br><span class="line">         [ <span class="number">0.0631</span>, -<span class="number">0.4838</span>],</span><br><span class="line">         [ <span class="number">0.3688</span>,  <span class="number">0.2666</span>],</span><br><span class="line">         [-<span class="number">0.4776</span>,  <span class="number">0.8311</span>]]], grad_fn=&lt;EmbeddingBackward0&gt;)</span><br><span class="line">Parameter containing:</span><br><span class="line">tensor([[-<span class="number">1.2143</span>, -<span class="number">1.0802</span>],</span><br><span class="line">        [-<span class="number">1.3472</span>, -<span class="number">0.8629</span>],</span><br><span class="line">        [ <span class="number">0.3688</span>,  <span class="number">0.2666</span>],</span><br><span class="line">        [-<span class="number">0.4776</span>,  <span class="number">0.8311</span>],</span><br><span class="line">        [ <span class="number">0.0631</span>, -<span class="number">0.4838</span>],</span><br><span class="line">        [-<span class="number">0.2818</span>,  <span class="number">0.0834</span>],</span><br><span class="line">        [ <span class="number">0.7627</span>,  <span class="number">0.0745</span>],</span><br><span class="line">        [-<span class="number">0.3699</span>, -<span class="number">0.5177</span>]], requires_grad=<span class="literal">True</span></span><br></pre></td></tr></table></figure>
-
-<p>可以观察到输出的output的值则是在embeds.weight输出的权重中对应的index所取到的值。</p>
-<p><strong>Embedding可以实现将离散的数据转换为连续向量</strong></p>
-<h2 id="VQ-VAE（Vector-Quantitised-Variation-AutoEncoder）"><a href="#VQ-VAE（Vector-Quantitised-Variation-AutoEncoder）" class="headerlink" title="VQ-VAE（Vector Quantitised-Variation AutoEncoder）"></a>VQ-VAE（Vector Quantitised-Variation AutoEncoder）</h2><p>是一个自编码器，编码出的向量是离散的；<strong>即最后得到的编码向量都是一个整数</strong></p>
-<p>自回归模型的固有问题有：</p>
-<ul>
-<li>慢</li>
-<li>割裂了类别之间的关系，带来了过大的损失</li>
-</ul>
-<p>因此VQ-VAE对此进行了解决：先对其进行降维处理（embedding），随后在对编码向量使用PixelCNN建模处理</p>
-<h3 id="具体思路"><a href="#具体思路" class="headerlink" title="具体思路"></a>具体思路</h3><p>在VQ-VAE中，将一张$n<em>n</em>3$的图片x传入encode中，并且存在一个维护层<br>$$<br>z&#x3D;encoder(x)\E&#x3D;[e_1,e_2…e_k]<br>$$</p>
-<p>在E中的每个e都是大小为d的向量，通过使用最近邻搜索，将z映射为这个k向量之一<br>$$<br>z\rightarrow e_k\k&#x3D;argmin|z-e_j|_{2j}<br>$$<br>最后进行decode重构（映射得到的编码表向量是整数）<br>$$<br>X\stackrel{encoder}{\rightarrow}Z\stackrel{最近邻}{\rightarrow}Z_q\stackrel{decoder}{\rightarrow}\widehat{x}<br>$$<br>实际编码时用多层卷积将x编码为$m*m$个大小为d的向量，保证泛化性。</p>
-<h3 id="设计梯度"><a href="#设计梯度" class="headerlink" title="设计梯度"></a>设计梯度</h3><p>使用Straight-Through思想，前向传播时可以用想要的变量；反向传播时，使用自行设计的梯度</p>
-<p><strong>设计目标函数</strong><br>$$<br>|x-decoder(z+sg[z_q-z]) |_2^2<br>$$<br>前向：$decoder(z_p)$  后向：$decoder(z)$</p>
-<p>文献中提到的RVQ是VQ-VAE的一个变体</p>
-<p>弥补了Encoder输入x后得到$Z_e$与Quantization得到的x之间的误差</p>
-<p>使用codeBook里面离散化的向量进行弥补。</p>
-
-                    
-                        
-                            
-          </div>
-          <footer class="article-footer">
-            
-                  <div class="article-tag-wrap">
-                    
-
-                      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li></ul>
-
-                        
-
-
-                  </div>
-                  
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-AIGC" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/04/21/AIGC/">AIGC</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-04-21T14:54:59.000Z" itemprop="datePublished">2024年04月21日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/04/21/AIGC/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <h3 id="碎碎念"><a href="#碎碎念" class="headerlink" title="碎碎念"></a>碎碎念</h3><p>学习了一下AIGC生成视频，大概草草的做了一个，人物的面部表情还有动作有太多的需要细化调节，因此就是记录一下；后续或者会进行更新，制作一些看起来不那么“一眼AI”的视频</p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/04/21/AIGC/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-傅里叶变换" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/04/18/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/">傅里叶变换</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-04-18T02:45:12.000Z" itemprop="datePublished">2024年04月18日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/04/18/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <p>傅里叶变换是高数上一个难点，同时也是计算机视觉等相关领域一个很常用的算法。</p>
-<p>最近主要在思考如何检测出音乐的关键鼓点，所以对傅里叶变换进行学习和记录整理</p>
-<p>参考资料：<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/317237264">通俗易懂的理解傅里叶变换（一）</a>、<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1pW411J7s8/?spm_id_from=333.337.search-card.all.click&vd_source=74f8b74c356125fe302993b2b44a4479">3b1b-形象展示傅里叶变换</a></p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/04/18/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-Unity-RendererFeature-笔记" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/04/11/Unity-RendererFeature-%E7%AC%94%E8%AE%B0/">Unity RendererFeature 笔记</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-04-11T01:27:44.000Z" itemprop="datePublished">2024年04月11日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/04/11/Unity-RendererFeature-%E7%AC%94%E8%AE%B0/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>最近项目需要用到RendererFeature，想起来找个时间总结一下。</p>
-<p>参考<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/675758658">Unity URP 自定义RendererFeature笔记 - 知乎 (zhihu.com)</a></p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Unity/" rel="tag">Unity</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/04/11/Unity-RendererFeature-%E7%AC%94%E8%AE%B0/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-UnityShader渲染天空云体" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/03/31/UnityShader%E6%B8%B2%E6%9F%93%E5%A4%A9%E7%A9%BA%E4%BA%91%E4%BD%93/">UnityShader渲染天空云体</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-03-31T09:51:59.000Z" itemprop="datePublished">2024年03月31日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/03/31/UnityShader%E6%B8%B2%E6%9F%93%E5%A4%A9%E7%A9%BA%E4%BA%91%E4%BD%93/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>在做毕设的后期处理渲染部分，使用的是Unity的URP渲染管线，我觉得Unity URP自带的天空盒没有云 稍微有点丑。上网查资料和学习试着做了一个云的Shader渲染。</p>
-<p>立个flag：过一阵子有时间想学习试着写一个程序化天空盒。</p>
-<p>参考：<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/660806535">Unity-URP-原神风格程序化天空盒-（1）纸片卡通云 - 知乎 (zhihu.com)</a></p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Unity-Shader/" rel="tag">Unity Shader</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/03/31/UnityShader%E6%B8%B2%E6%9F%93%E5%A4%A9%E7%A9%BA%E4%BA%91%E4%BD%93/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-MUSIC-TRANSFORMER-解读" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/03/19/MUSIC-TRANSFORMER-%E8%A7%A3%E8%AF%BB/">MUSIC TRANSFORMER 解读</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-03-19T10:00:03.000Z" itemprop="datePublished">2024年03月19日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/03/19/MUSIC-TRANSFORMER-%E8%A7%A3%E8%AF%BB/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>通过对Transformer的学习和了解之后，进一步对Transformer对音乐生成的方法进行学习了解，本文算是对文章MUSIC TRANSFORMER:GENERATING MUSIC WITH LONG-TERM STRUCTURE的记录笔记。</p>
-<p>参考博客：<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/542175873">Music Transformer：生成具有宏观结构的音乐 - 知乎 (zhihu.com)</a></p>
-<h4 id="摘要"><a href="#摘要" class="headerlink" title="摘要"></a>摘要</h4><p>音乐创作的过程中，相对时机的掌握至关重要，现有的Transformer中表示相对位置信息的方法是根据成对的距离调节注意力[[1]](<a target="_blank" rel="noopener" href="https://magenta.tensorflow.org/2016/07/15/lookback-rnn-attention-rnn">Generating Long-Term Structure in Songs and Stories (tensorflow.org)</a>)，而文章出了一种算法，将原来中间相关信息记忆复杂性从是序列的二次方减少到与序列线性相关</p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/03/19/MUSIC-TRANSFORMER-%E8%A7%A3%E8%AF%BB/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-Transformer初步了解" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/03/10/Transformer%E5%88%9D%E6%AD%A5%E4%BA%86%E8%A7%A3/">Transformer初步了解</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-03-10T08:47:30.000Z" itemprop="datePublished">2024年03月10日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/03/10/Transformer%E5%88%9D%E6%AD%A5%E4%BA%86%E8%A7%A3/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>在b站上看了<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Di4y1c7Zm/?spm_id_from=333.337.search-card.all.click&vd_source=74f8b74c356125fe302993b2b44a4479">Transformer从零详细解读</a>和<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1ih4y1J7rx/?spm_id_from=333.337.search-card.all.click&vd_source=74f8b74c356125fe302993b2b44a4479">超强动画，一步一步深入浅出解释Transformer原理！</a>总之是能够基本大致上了解Transformer的流程和原理，但应用尚未涉及。在此先对原理进行记录。</p>
-<p>里程碑论文： <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/03/10/Transformer%E5%88%9D%E6%AD%A5%E4%BA%86%E8%A7%A3/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-Sobel对图片的边缘检测" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/03/02/Sobel%E5%AF%B9%E5%9B%BE%E7%89%87%E7%9A%84%E8%BE%B9%E7%BC%98%E6%A3%80%E6%B5%8B/">Sobel对图片的边缘检测</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-03-02T12:04:01.000Z" itemprop="datePublished">2024年03月02日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/03/02/Sobel%E5%AF%B9%E5%9B%BE%E7%89%87%E7%9A%84%E8%BE%B9%E7%BC%98%E6%A3%80%E6%B5%8B/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>毕设涉及到了对图片的复杂度进行分类判断，和朋友一块讨论了一下</p>
-<p>得出的判断方法是对图片进行Sobel描边处理，对得到的图片像素值进行加和从而分类判断复杂程度</p>
-<p>所以先从Sobel算法开始了解。</p>
-<p>相关资料连接<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/113397988">CV学习笔记（十三）：图像梯度 - 知乎 </a>；<a target="_blank" rel="noopener" href="https://blog.csdn.net/poem_qianmo/article/details/25560901">OpenCV入门教程</a></p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" rel="tag">计算机视觉</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/03/02/Sobel%E5%AF%B9%E5%9B%BE%E7%89%87%E7%9A%84%E8%BE%B9%E7%BC%98%E6%A3%80%E6%B5%8B/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-卷积神经网络-猫狗识别" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/02/28/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C-%E7%8C%AB%E7%8B%97%E8%AF%86%E5%88%AB/">卷积神经网络-猫狗识别</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-02-28T01:48:05.000Z" itemprop="datePublished">2024年02月28日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/02/28/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C-%E7%8C%AB%E7%8B%97%E8%AF%86%E5%88%AB/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <h3 id="简述"><a href="#简述" class="headerlink" title="简述"></a>简述</h3><p>对卷积神经网络经典案例<a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV15e4y1J7YS/?spm_id_from=333.337.search-card.all.click&vd_source=74f8b74c356125fe302993b2b44a4479">猫狗识别</a>进行一个复刻和学习总结</p>
-<p>内容有参考：<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/62760780">卷积三种模式</a>;<a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/77471866">CNN基础知识</a></p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/02/28/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C-%E7%8C%AB%E7%8B%97%E8%AF%86%E5%88%AB/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-  <article id="post-MusicLM-Generating-Music-From-Text-文章整理" class="h-entry article article-type-post"
-  itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-inner">
-    
-      
-        <header class="article-header">
-          
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2024/02/04/MusicLM-Generating-Music-From-Text-%E6%96%87%E7%AB%A0%E6%95%B4%E7%90%86/">MusicLM: Generating Music From Text 文章整理</a>
-    </h1>
-  
-
-
-        </header>
-        
-          <div class="article-meta">
-            
-                <span class="article-date">
-  <i class="fa fa-date"></i>
-  <time class="dt-published" datetime="2024-02-04T13:39:20.000Z" itemprop="datePublished">2024年02月04日</time>
-</span>
-                  
-                    
-                          
-<a href="/2024/02/04/MusicLM-Generating-Music-From-Text-%E6%96%87%E7%AB%A0%E6%95%B4%E7%90%86/#comments" class="article-comment-link">
-  
-  <i class="fa fa-commt"></i>
-  Guestbook
-</a>
-
-
-          </div>
-          <div class="e-content article-entry" itemprop="articleBody">
-            
-              <p>对文献 <em>MusicLM: Generating Music From Text</em> 的一些整理</p>
-                
-          </div>
-          <footer class="article-footer">
-            
-              
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI/" rel="tag">AI</a></li></ul>
-
-                <p class="article-more-link">
-                  <a href="/2024/02/04/MusicLM-Generating-Music-From-Text-%E6%96%87%E7%AB%A0%E6%95%B4%E7%90%86/#more">
-                    Read More
-                  </a>
-                </p>
-                
-                    
-                          
-          </footer>
-  </div>
-</article>
-
-
-    <nav id="page-nav">
-
-<span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><a class="extend next" rel="next" href="/page/2/">Next</a>
-</nav>
-
-
+  <div class="load-more"><span>1 / 3</span> &nbsp;&nbsp;·&nbsp;&nbsp; <a href="/page/2/">下一页 →</a></div>
 </section>
         
-          <aside id="sidebar">
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title"><i class="fa fa-posts"></i> Recent</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2024/04/27/AI%E9%9B%B6%E7%A2%8E%E5%9F%BA%E7%A1%80%E8%AE%B0%E5%BD%95/">AI零碎基础记录</a>
-          </li>
-        
-          <li>
-            <a href="/2024/04/21/AIGC/">AIGC</a>
-          </li>
-        
-          <li>
-            <a href="/2024/04/18/%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/">傅里叶变换</a>
-          </li>
-        
-          <li>
-            <a href="/2024/04/11/Unity-RendererFeature-%E7%AC%94%E8%AE%B0/">Unity RendererFeature 笔记</a>
-          </li>
-        
-          <li>
-            <a href="/2024/03/31/UnityShader%E6%B8%B2%E6%9F%93%E5%A4%A9%E7%A9%BA%E4%BA%91%E4%BD%93/">UnityShader渲染天空云体</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title"><i class="fa fa-tag"></i> Tag Cloud</h3>
-    <div class="widget tagcloud">
-      <a href="/tags/AI/" style="font-size: 20px;">AI</a> <a href="/tags/Art/" style="font-size: 10px;">Art</a> <a href="/tags/Unity/" style="font-size: 16.67px;">Unity</a> <a href="/tags/Unity-Shader/" style="font-size: 13.33px;">Unity Shader</a> <a href="/tags/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E/" style="font-size: 10px;">虚拟现实</a> <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" style="font-size: 10px;">计算机视觉</a>
-    </div>
-  </div>
-
-  
-    
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title"><i class="fa fa-archive"></i> Archive</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/">2024年</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/">2023年</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/">2022年</a><span class="archive-list-count">4</span></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title"><i class="fa fa-tag"></i> Tags</h3>
-    <div class="widget">
-      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI/" rel="tag">AI</a><span class="tag-list-count">9</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Art/" rel="tag">Art</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Unity/" rel="tag">Unity</a><span class="tag-list-count">5</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Unity-Shader/" rel="tag">Unity Shader</a><span class="tag-list-count">4</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E/" rel="tag">虚拟现实</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/" rel="tag">计算机视觉</a><span class="tag-list-count">1</span></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-
-  
+                    <aside id="sidebar">
+  <div class="side-title">标签分类</div>
+  <div class="side-sub">Categories</div>
+  <ul class="side-tags">
+      <li><a href="/tags/%E7%BD%91%E7%BB%9C%E5%90%8C%E6%AD%A5/"><span class="name">网络同步</span><span class="count">1</span></a></li>
+      <li><a href="/tags/AI/"><span class="name">AI</span><span class="count">9</span></a></li>
+      <li><a href="/tags/Unity/"><span class="name">Unity</span><span class="count">5</span></a></li>
+      <li><a href="/tags/Unity-Shader/"><span class="name">Unity Shader</span><span class="count">4</span></a></li>
+      <li><a href="/tags/Art/"><span class="name">Art</span><span class="count">1</span></a></li>
+      <li><a href="/tags/%E8%99%9A%E6%8B%9F%E7%8E%B0%E5%AE%9E/"><span class="name">虚拟现实</span><span class="count">1</span></a></li>
+      <li><a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/"><span class="name">计算机视觉</span><span class="count">1</span></a></li>
+  </ul>
+  <a class="side-more" href="/archives/">浏览全部归档 →</a>
 </aside>
+
         
       </div>
       <a id="totop" href="#top"></a>

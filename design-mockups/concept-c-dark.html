@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方案 C · 深色极简</title>
+<style>
+  :root{
+    --bg:#0E1116; --surface:#151A21; --surface2:#1C222B; --ink:#E8EDF5; --muted:#8792A5;
+    --line:#242C37; --accent:#6EE7B7; --accent2:#7DD3FC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+       -webkit-font-smoothing:antialiased;line-height:1.7}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  header{padding:26px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .logo .ico{width:34px;height:34px;border:1px solid var(--accent);border-radius:9px;display:grid;place-items:center;
+             color:var(--accent);font-family:Consolas,monospace;font-size:16px}
+  .logo b{font-size:16px;letter-spacing:.04em}
+  .logo .sub{display:block;font-size:10px;color:var(--muted);font-weight:400;letter-spacing:.08em}
+  .nav{display:flex;gap:26px;align-items:center}
+  .nav a{font-size:12.5px;color:var(--muted);text-decoration:none;font-family:Consolas,monospace;letter-spacing:.04em}
+  .nav a.active,.nav a:hover{color:var(--accent)}
+  .nav .cmd{background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:6px 12px;color:var(--muted);font-size:11.5px}
+  .intro{padding:64px 0 46px;border-bottom:1px solid var(--line)}
+  .intro .greet{font-family:Consolas,monospace;font-size:12px;color:var(--accent);margin-bottom:18px}
+  .intro .greet::before{content:"// ";}
+  .intro h1{font-size:44px;font-weight:700;letter-spacing:.01em;line-height:1.25}
+  .intro h1 em{font-style:normal;color:var(--accent)}
+  .intro p{font-size:14px;color:var(--muted);margin-top:16px;max-width:640px}
+  .intro .chips{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .intro .chips span{font-family:Consolas,monospace;font-size:11px;color:var(--accent2);background:var(--surface);
+                     border:1px solid var(--line);padding:5px 12px;border-radius:6px}
+  .grid{display:grid;grid-template-columns:1fr 260px;gap:40px;padding:44px 0 60px}
+  .tl-hd{font-family:Consolas,monospace;font-size:12px;color:var(--muted);letter-spacing:.14em;margin-bottom:22px}
+  .tl-hd b{color:var(--ink)}
+  .timeline{position:relative;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:10px;width:1px;background:var(--line)}
+  .item{position:relative;margin-bottom:26px}
+  .item::before{content:"";position:absolute;left:-25px;top:8px;width:11px;height:11px;border-radius:50%;
+                background:var(--bg);border:2px solid var(--accent)}
+  .item .d{font-family:Consolas,monospace;font-size:11px;color:var(--muted);letter-spacing:.06em}
+  .item h3{font-size:19px;font-weight:600;margin:7px 0 8px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--accent)}
+  .item p{font-size:13px;color:var(--muted);line-height:1.7}
+  .item .tg{margin-top:10px;display:flex;gap:8px}
+  .item .tg span{font-family:Consolas,monospace;font-size:10.5px;color:var(--accent2);background:var(--surface);
+                 padding:2px 8px;border-radius:4px;border:1px solid var(--line)}
+  .side h3{font-family:Consolas,monospace;font-size:11px;color:var(--accent);letter-spacing:.15em;margin-bottom:16px}
+  .side .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+  .side .box p{font-size:12px;color:var(--muted);line-height:1.8}
+  .side .box .kv{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:11.5px;
+                 padding:6px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+  .side .box .kv b{color:var(--ink);font-weight:500}
+  .side .box .kv:last-child{border:0}
+  .side .links a{display:block;font-family:Consolas,monospace;font-size:12px;color:var(--muted);text-decoration:none;
+                 padding:6px 0;transition:.15s}
+  .side .links a:hover{color:var(--accent);padding-left:5px}
+  footer{border-top:1px solid var(--line);padding:26px 0 46px;font-family:Consolas,monospace;font-size:11px;
+         color:var(--muted);display:flex;justify-content:space-between}
+  footer .ok{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><span class="ico">兔</span><span><b>当兵的纸兔子</b><span class="sub">多才多艺而非不顾正业</span></span></a>
+    <div class="nav"><a class="active" href="#">~/home</a><a href="#">~/archives</a><a href="#">~/tags</a><a href="#">~/about</a>
+      <span class="cmd">⌘K 搜索</span></div>
+  </header>
+
+  <section class="intro">
+    <div class="greet">welcome to my corner of the internet</div>
+    <h1>写代码、画 shader、<br>读论文，<em>记录一切好奇</em>。</h1>
+    <p>关于 Unity 图形学、AI 与音乐生成的学习笔记。不追求完整体系，只把每一段认真琢磨过的东西留下来。</p>
+    <div class="chips"><span># Unity / URP</span><span># Shader</span><span># AI &amp; Transformer</span><span># AIGC</span><span># 数学</span></div>
+  </section>
+
+  <div class="grid">
+    <div>
+      <div class="tl-hd"><b>RECENT POSTS</b> — 22 entries</div>
+      <div class="timeline">
+        <article class="item"><div class="d">2024.04.27</div><h3><a href="#">AI 零碎基础记录</a></h3>
+          <p>Embedding、one-hot、VQ-VAE 与 Straight-Through 梯度，读文献时补上的基础拼图。</p>
+          <div class="tg"><span>#AI</span><span>#笔记</span></div></article>
+        <article class="item"><div class="d">2024.04.21</div><h3><a href="#">AIGC</a></h3>
+          <p>用 AIGC 生成视频的一次实验，记录面部表情与动作上的调参心得。</p>
+          <div class="tg"><span>#AI</span><span>#AIGC</span></div></article>
+        <article class="item"><div class="d">2024.04.18</div><h3><a href="#">傅里叶变换</a></h3>
+          <p>从时域到频域：欧拉公式、相位与频谱的直观理解。</p>
+          <div class="tg"><span>#数学</span><span>#信号处理</span></div></article>
+        <article class="item"><div class="d">2024.04.11</div><h3><a href="#">Unity RendererFeature 笔记</a></h3>
+          <p>URP 下自定义渲染通道的配置流程与踩坑记录。</p>
+          <div class="tg"><span>#Unity</span><span>#URP</span></div></article>
+        <article class="item"><div class="d">2024.03.31</div><h3><a href="#">UnityShader 渲染天空云体</a></h3>
+          <p>自己动手写一个云体 Shader，给毕设的天空盒加上会流动的云。</p>
+          <div class="tg"><span>#Unity Shader</span><span>#图形学</span></div></article>
+        <article class="item"><div class="d">2024.03.19</div><h3><a href="#">MUSIC TRANSFORMER 解读</a></h3>
+          <p>相对位置注意力如何将长序列建模复杂度降到线性，附论文精读。</p>
+          <div class="tg"><span>#AI</span><span>#Transformer</span></div></article>
+      </div>
+    </div>
+
+    <aside class="side">
+      <h3>// PROFILE</h3>
+      <div class="box"><p>只要是艺术，无论什么都感兴趣！<br>一个把学习与碎碎念写下来的地方。</p>
+        <div style="margin-top:14px"><div class="kv"><span>posts</span><b>22</b></div>
+          <div class="kv"><span>tags</span><b>13</b></div><div class="kv"><span>since</span><b>2022</b></div></div>
+      </div>
+      <h3>// ARCHIVE</h3>
+      <div class="box links"><a href="#">2024 / 04 · 4</a><a href="#">2024 / 03 · 5</a>
+        <a href="#">2024 / 02 · 3</a><a href="#">2023 · 8</a><a href="#">2022 · 4</a></div>
+      <h3>// LINKS</h3>
+      <div class="box links"><a href="#">GitHub ↗</a><a href="#">RSS / atom.xml ↗</a><a href="#">关于本站 ↗</a></div>
+    </aside>
+  </div>
+
+  <footer><span>© 2022–2026 当兵的纸兔子 · Powered by Hexo</span><span class="status">● all systems <span class="ok">ok</span></span></footer>
+</div>
+</body>
+</html>
