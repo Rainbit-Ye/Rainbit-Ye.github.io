@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "files": {
+    "2026/12/26/移动优化v1/index.html": {
+      "generated_sha": "64ce460dd372c19a5cf14537a2cf6ac658d059d4dfd0ff8fb51e2a630b440270",
+      "kind": "post",
+      "source_sha": ""
+    },
+    "2026/12/26/移动优化v1/image.png": {
+      "generated_sha": "315d11c2490591ad4b8749dcbf9526c1865f282387cb2c78238bc83282efd4d2",
+      "kind": "asset",
+      "source_sha": "315d11c2490591ad4b8749dcbf9526c1865f282387cb2c78238bc83282efd4d2"
+    },
+    "2026/12/26/移动优化v1/image 1.png": {
+      "generated_sha": "b8bc340bcf6d0c963895971e973b35cfd771b01cf8660e7979edef85366006e6",
+      "kind": "asset",
+      "source_sha": "b8bc340bcf6d0c963895971e973b35cfd771b01cf8660e7979edef85366006e6"
+    },
+    "2026/12/26/移动优化v1/image 2.png": {
+      "generated_sha": "88e9d02e9d559769d665233acbd8441d94af8cc3113491731eb46c90d1953880",
+      "kind": "asset",
+      "source_sha": "88e9d02e9d559769d665233acbd8441d94af8cc3113491731eb46c90d1953880"
+    },
+    "2026/12/26/移动优化v1/image 3.png": {
+      "generated_sha": "b45449fc1d2d6b6805bac22f8f55eaa55452a4abf35318ecdb7b6fddc8ac0088",
+      "kind": "asset",
+      "source_sha": "b45449fc1d2d6b6805bac22f8f55eaa55452a4abf35318ecdb7b6fddc8ac0088"
+    },
+    "2026/12/26/移动优化v1/image 4.png": {
+      "generated_sha": "63c77bbf1dcd29144559ac1075d275eeb4968755e0ab219fa2f8eab7ccb5980b",
+      "kind": "asset",
+      "source_sha": "63c77bbf1dcd29144559ac1075d275eeb4968755e0ab219fa2f8eab7ccb5980b"
+    },
+    "2026/12/26/移动优化v1/image 5.png": {
+      "generated_sha": "d48ba1cd2e30e71f9d9edbe4681a7b6569dfd61b9fcc860e2244885daee92267",
+      "kind": "asset",
+      "source_sha": "d48ba1cd2e30e71f9d9edbe4681a7b6569dfd61b9fcc860e2244885daee92267"
+    },
+    "2026/12/26/移动优化v1/image 6.png": {
+      "generated_sha": "9cbdebd4b5f290cb4f2fcd8f2bba5c0c41b744ffa138ffe08dd663950790e993",
+      "kind": "asset",
+      "source_sha": "9cbdebd4b5f290cb4f2fcd8f2bba5c0c41b744ffa138ffe08dd663950790e993"
+    },
+    "2026/12/26/移动优化v1/image 7.png": {
+      "generated_sha": "63290378c1e866fd7543b287f05281ccef0376a2743a218ebd2882aa867027e6",
+      "kind": "asset",
+      "source_sha": "63290378c1e866fd7543b287f05281ccef0376a2743a218ebd2882aa867027e6"
+    },
+    "2026/12/26/移动优化v1/image 8.png": {
+      "generated_sha": "61983683f92580dbd80f71997984266921ad776faefc870660aafd95a7bab192",
+      "kind": "asset",
+      "source_sha": "61983683f92580dbd80f71997984266921ad776faefc870660aafd95a7bab192"
+    },
+    "2026/12/26/移动优化v1/image 9.png": {
+      "generated_sha": "8b37bcd44287283da6f7813ccb9e590d8cd46dd320f0bee9985509e6fd3c481f",
+      "kind": "asset",
+      "source_sha": "8b37bcd44287283da6f7813ccb9e590d8cd46dd320f0bee9985509e6fd3c481f"
+    },
+    "2026/12/26/移动优化v1/image 10.png": {
+      "generated_sha": "c08764803bbd28f6f057b681ba4c4f5306c41b8672b4a5eabd36790c196be7b3",
+      "kind": "asset",
+      "source_sha": "c08764803bbd28f6f057b681ba4c4f5306c41b8672b4a5eabd36790c196be7b3"
+    },
+    "2026/12/26/移动优化v1/image 11.png": {
+      "generated_sha": "3b3ca863fd034e0b7fb931f960081440009a2ffe38da610bd961df6d4ce571b9",
+      "kind": "asset",
+      "source_sha": "3b3ca863fd034e0b7fb931f960081440009a2ffe38da610bd961df6d4ce571b9"
+    },
+    "2026/12/26/移动优化v1/image 12.png": {
+      "generated_sha": "ad217d4a5c70c2fcbc87e6ed5ed53870343562e8232f5b3b4e2f64cd887cf906",
+      "kind": "asset",
+      "source_sha": "ad217d4a5c70c2fcbc87e6ed5ed53870343562e8232f5b3b4e2f64cd887cf906"
+    },
+    "2026/12/26/移动优化v1/image 13.png": {
+      "generated_sha": "f56572ddf78239e4cf4824ea9771c6d38ca6e6b0675c760aa44e57f3fc461b6b",
+      "kind": "asset",
+      "source_sha": "f56572ddf78239e4cf4824ea9771c6d38ca6e6b0675c760aa44e57f3fc461b6b"
+    },
+    "index.html": {
+      "generated_sha": "d2f0ab2c10a3af756ec132b2baa3af458fd27d74f557421669018d9628d24940",
+      "kind": "index",
+      "source_sha": "",
+      "marker_sha": "4bad90a34b68b63d7638b9838a39ef4f342a9e750089c8ee7d7a6de0636e9249"
+    },
+    "archives/index.html": {
+      "generated_sha": "e4b7d64285a3238c235759dadb501a90204a0e20febec0ebc42b3e2b14d618dc",
+      "kind": "archive",
+      "source_sha": "",
+      "marker_sha": "9c84410072673f55599fa32584fc88ef7fd2fc5851dd3a1b1ecabc4b4126f887"
+    }
+  },
+  "sources": {
+    "source/_posts/移动优化v1/移动优化v1.md": {
+      "permalink": "/2026/12/26/移动优化v1/",
+      "date": "2026-12-26",
+      "source_sha": "4373a92dda4c8a45a309e437978cf53869930fa6b9ab3a70bced99dca0f18e6a"
+    }
+  }
+}
