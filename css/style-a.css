@@ -426,4 +426,13 @@ body.home #sidebar{
   .archive-title{font-size:26px;}
   .archive-article-inner a{grid-template-columns:72px 1fr;gap:14px;}
   .archive-article-title{font-size:16px;}
+  .article-entry .table-wrap table.wide-table{width:max-content;min-width:520px;}
+}
+
+/* Markdown-generated content wrappers */
+.article-entry .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.6em 0;}
+.article-entry .table-wrap table{margin:0;width:100%;min-width:0;table-layout:auto;}
+@media (max-width:640px){
+  .article-entry .table-wrap table{width:100%;min-width:0;}
+  .article-entry .table-wrap table th,.article-entry .table-wrap table td{overflow-wrap:anywhere;word-break:break-word;}
 }

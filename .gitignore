@@ -1,0 +1,6 @@
+_preview/
+_markdown-test-*/
+_markdown-isolation/
+__pycache__/
+*.py[cod]
+source/_drafts/
